@@ -7,6 +7,9 @@ let books = JSON.parse(localStorage.getItem("books")) || [];
 // Load books that are currently being read
 let readingBooks = JSON.parse(localStorage.getItem("readingBooks")) || [];
 
+let currentPages = JSON.parse(localStorage.getItem("currentPages")) || [];
+let totalPages = JSON.parse(localStorage.getItem("totalPages")) || [];
+
 // Add a book to Want to Read
 function addBook()
 {
@@ -115,6 +118,7 @@ function startReading(index)
 
 // Display books on the Currently Reading page
 
+
 function updateReading()
 {
     const readingList = document.getElementById("reading-list");
@@ -130,22 +134,32 @@ function updateReading()
     {
         let currentBook = readingBooks[i];
 
+        let currentPage = currentPages[i] || 0;
+        let totalPage = totalPages[i] || 0;
+
+        let percentage = 0;
+
+        if(totalPage > 0)
+        {
+            percentage = (currentPage / totalPage) * 100;
+        }
+
         let htmlToInject =
             "<div class='reading-item'>" +
                 "<h3>" + currentBook + "</h3>" +
 
                 "<p>Current Page:</p>" +
-                "<input type='number' id='current-" + i + "' placeholder='Page read'>" +
+                "<input type='number' id='current-" + i + "' value='" + currentPage + "'>" +
 
                 "<p>Total Pages:</p>" +
-                "<input type='number' id='total-" + i + "' placeholder='Total pages'>" +
+                "<input type='number' id='total-" + i + "' value='" + totalPage + "'>" +
 
                 "<button onclick='updateProgress(" + i + ")'>Update Progress</button>" +
 
-                "<p>Reading Progress: <span id='percent-" + i + "'>0%</span></p>" +
+                "<p>Reading Progress: <span id='percent-" + i + "'>" + percentage.toFixed(1) + "%</span></p>" +
 
                 "<div class='progress-container'>" +
-                    "<div class='progress-bar' id='progress-" + i + "'></div>" +
+                    "<div class='progress-bar' id='progress-" + i + "' style='width: " + percentage + "%'></div>" +
                 "</div>" +
             "</div>";
 
@@ -153,24 +167,41 @@ function updateReading()
     }
 }
 
-
 function updateProgress(index)
 {
-    let currentPage = Number(document.getElementById("current-" + index).value);
-    let totalPages = Number(document.getElementById("total-" + index).value);
+    let currentInput = document.getElementById("current-" + index);
+    let totalInput = document.getElementById("total-" + index);
 
-    if(totalPages <= 0 || currentPage < 0 || currentPage > totalPages)
+    if(currentInput.value == "" || totalInput.value == "")
+    {
+        alert("Please enter both page numbers!");
+        return;
+    }
+
+    let currentPage = Number(currentInput.value);
+    let totalPage = Number(totalInput.value);
+
+    if(totalPage <= 0 || currentPage < 0 || currentPage > totalPage)
     {
         alert("Please enter valid page numbers!");
         return;
     }
 
-    let percentage = (currentPage / totalPages) * 100;
+    // Save the page numbers for this book
+    currentPages[index] = currentPage;
+    totalPages[index] = totalPage;
+
+    localStorage.setItem("currentPages", JSON.stringify(currentPages));
+    localStorage.setItem("totalPages", JSON.stringify(totalPages));
+
+    // Calculate the reading percentage
+    let percentage = (currentPage / totalPage) * 100;
 
     document.getElementById("percent-" + index).innerText = percentage.toFixed(1) + "%";
 
     document.getElementById("progress-" + index).style.width = percentage + "%";
 }
+
 
 /* Load books when the website opens */
 
