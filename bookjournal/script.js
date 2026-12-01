@@ -114,11 +114,11 @@ function startReading(index)
 /* Page 2: Currently Reading */
 
 // Display books on the Currently Reading page
+
 function updateReading()
 {
     const readingList = document.getElementById("reading-list");
 
-    // Make sure we are on the Currently Reading page
     if(readingList == null)
     {
         return;
@@ -131,14 +131,46 @@ function updateReading()
         let currentBook = readingBooks[i];
 
         let htmlToInject =
-            "<div class='book-item'>" +
-                "<span>" + currentBook + "</span>" +
+            "<div class='reading-item'>" +
+                "<h3>" + currentBook + "</h3>" +
+
+                "<p>Current Page:</p>" +
+                "<input type='number' id='current-" + i + "' placeholder='Page read'>" +
+
+                "<p>Total Pages:</p>" +
+                "<input type='number' id='total-" + i + "' placeholder='Total pages'>" +
+
+                "<button onclick='updateProgress(" + i + ")'>Update Progress</button>" +
+
+                "<p>Reading Progress: <span id='percent-" + i + "'>0%</span></p>" +
+
+                "<div class='progress-container'>" +
+                    "<div class='progress-bar' id='progress-" + i + "'></div>" +
+                "</div>" +
             "</div>";
 
         readingList.innerHTML += htmlToInject;
     }
 }
 
+
+function updateProgress(index)
+{
+    let currentPage = Number(document.getElementById("current-" + index).value);
+    let totalPages = Number(document.getElementById("total-" + index).value);
+
+    if(totalPages <= 0 || currentPage < 0 || currentPage > totalPages)
+    {
+        alert("Please enter valid page numbers!");
+        return;
+    }
+
+    let percentage = (currentPage / totalPages) * 100;
+
+    document.getElementById("percent-" + index).innerText = percentage.toFixed(1) + "%";
+
+    document.getElementById("progress-" + index).style.width = percentage + "%";
+}
 
 /* Load books when the website opens */
 
