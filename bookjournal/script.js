@@ -156,6 +156,8 @@ function updateReading()
 
                 "<button onclick='updateProgress(" + i + ")'>Update Progress</button>" +
 
+                "<button onclick='deleteReadingBook(" + i + ")'>Delete Book</button>" +
+
                 "<p>Reading Progress: <span id='percent-" + i + "'>" + percentage.toFixed(1) + "%</span></p>" +
 
                 "<div class='progress-container'>" +
@@ -200,6 +202,30 @@ function updateProgress(index)
     document.getElementById("percent-" + index).innerText = percentage.toFixed(1) + "%";
 
     document.getElementById("progress-" + index).style.width = percentage + "%";
+}
+
+
+function deleteReadingBook(index)
+{
+    let answer = confirm("Are you sure you want to delete this book?");
+
+    if(answer == true)
+    {
+        // Remove the selected book
+        readingBooks.splice(index, 1);
+
+        // Remove its saved page numbers
+        currentPages.splice(index, 1);
+        totalPages.splice(index, 1);
+
+        // Save the updated lists
+        localStorage.setItem("readingBooks", JSON.stringify(readingBooks));
+        localStorage.setItem("currentPages", JSON.stringify(currentPages));
+        localStorage.setItem("totalPages", JSON.stringify(totalPages));
+
+        // Update the screen
+        updateReading();
+    }
 }
 
 
