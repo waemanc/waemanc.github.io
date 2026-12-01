@@ -263,6 +263,36 @@ function finishBook(index)
 }
 
 
+/* Page 4: Finished Books */
+
+function updateFinished()
+{
+    const completedBooks = document.getElementById("completed-books");
+
+    if(completedBooks == null)
+    {
+        return;
+    }
+
+    completedBooks.innerHTML = "";
+
+    for(let i = 0; i < finishedBooks.length; i++)
+    {
+        let currentBook = finishedBooks[i];
+
+        let htmlToInject =
+            "<div class='book-item'>" +
+                "<span>" + currentBook + "</span>" +
+            "</div>";
+
+        completedBooks.innerHTML += htmlToInject;
+    }
+}
+
+// Display completed books when the page opens
+updateFinished();
+
+
 /* Load books when the website opens */
 
 loadBooks();
