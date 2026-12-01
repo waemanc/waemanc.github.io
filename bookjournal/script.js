@@ -1,8 +1,13 @@
 
 /* Page 1: Want to Read */
 
-const books = [];
+// Load saved books from localStorage
+let books = JSON.parse(localStorage.getItem("books")) || [];
 
+// Load books that are currently being read
+let readingBooks = JSON.parse(localStorage.getItem("readingBooks")) || [];
+
+// Add a book to Want to Read
 function addBook()
 {
     const titleInput = document.getElementById("book-title");
@@ -21,15 +26,23 @@ function addBook()
 
     books.push(book);
 
+    saveBooks();
     updateBooks();
 
     titleInput.value = "";
     authorInput.value = "";
 }
 
+// Display books on the Want to Read page
 function updateBooks()
 {
     const bookList = document.getElementById("book-list");
+
+    // Make sure we are on the Want to Read page
+    if(bookList == null)
+    {
+        return;
+    }
 
     bookList.innerHTML = "";
 
@@ -41,7 +54,7 @@ function updateBooks()
             "<div class='book-item'>" +
                 "<input type='checkbox'>" +
                 "<span>" + currentBook + "</span>" +
-                "<button disabled>Start Reading</button>" +
+                "<button onclick='startReading(" + i + ")'>Start Reading</button>" +
                 "<button onclick='deleteBook(" + i + ")'>Delete</button>" +
             "</div>";
 
@@ -49,9 +62,85 @@ function updateBooks()
     }
 }
 
+// Delete a book from Want to Read
 function deleteBook(index)
 {
     books.splice(index, 1);
 
+    saveBooks();
     updateBooks();
 }
+
+// Save Want to Read books
+function saveBooks()
+{
+    localStorage.setItem("books", JSON.stringify(books));
+}
+
+// Load Want to Read books
+function loadBooks()
+{
+    let savedBooks = localStorage.getItem("books");
+
+    if(savedBooks != null)
+    {
+        books = JSON.parse(savedBooks);
+    }
+
+    updateBooks();
+}
+
+// Move a book to Currently Reading
+function startReading(index)
+{
+    let selectedBook = books[index];
+
+    // Add the book to Currently Reading
+    readingBooks.push(selectedBook);
+
+    // Remove it from Want to Read
+    books.splice(index, 1);
+
+    // Save both lists
+    localStorage.setItem("readingBooks", JSON.stringify(readingBooks));
+    saveBooks();
+
+    updateBooks();
+
+    alert("Book moved to Currently Reading!");
+}
+
+
+/* Page 2: Currently Reading */
+
+// Display books on the Currently Reading page
+function updateReading()
+{
+    const readingList = document.getElementById("reading-list");
+
+    // Make sure we are on the Currently Reading page
+    if(readingList == null)
+    {
+        return;
+    }
+
+    readingList.innerHTML = "";
+
+    for(let i = 0; i < readingBooks.length; i++)
+    {
+        let currentBook = readingBooks[i];
+
+        let htmlToInject =
+            "<div class='book-item'>" +
+                "<span>" + currentBook + "</span>" +
+            "</div>";
+
+        readingList.innerHTML += htmlToInject;
+    }
+}
+
+
+/* Load books when the website opens */
+
+loadBooks();
+updateReading();
