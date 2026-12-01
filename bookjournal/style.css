@@ -221,3 +221,18 @@ textarea {
 #completed-books {
     margin-top: 20px;
 }
+
+
+/* Currently Reading Book Cards */
+
+.reading-item {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.reading-item input {
+    width: 120px;
+}
