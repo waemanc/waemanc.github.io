@@ -9,6 +9,7 @@ let readingBooks = JSON.parse(localStorage.getItem("readingBooks")) || [];
 
 let currentPages = JSON.parse(localStorage.getItem("currentPages")) || [];
 let totalPages = JSON.parse(localStorage.getItem("totalPages")) || [];
+let finishedBooks = JSON.parse(localStorage.getItem("finishedBooks")) || [];
 
 // Add a book to Want to Read
 function addBook()
@@ -155,9 +156,9 @@ function updateReading()
                 "<input type='number' id='total-" + i + "' value='" + totalPage + "'>" +
 
                 "<button onclick='updateProgress(" + i + ")'>Update Progress</button>" +
-
+                "<button onclick='finishBook(" + i + ")'>Mark as Finished</button>" +
                 "<button onclick='deleteReadingBook(" + i + ")'>Delete Book</button>" +
-
+                
                 "<p>Reading Progress: <span id='percent-" + i + "'>" + percentage.toFixed(1) + "%</span></p>" +
 
                 "<div class='progress-container'>" +
@@ -225,6 +226,39 @@ function deleteReadingBook(index)
 
         // Update the screen
         updateReading();
+    }
+}
+
+
+/* Move book to Finished Books */
+
+function finishBook(index)
+{
+    let selectedBook = readingBooks[index];
+
+    let answer = confirm("Are you sure you finished this book?");
+
+    if(answer == true)
+    {
+        // Add the book to Finished Books
+        finishedBooks.push(selectedBook);
+
+        // Remove the book from Currently Reading
+        readingBooks.splice(index, 1);
+
+        // Remove its saved reading progress
+        currentPages.splice(index, 1);
+        totalPages.splice(index, 1);
+
+        // Save all updated lists
+        localStorage.setItem("finishedBooks", JSON.stringify(finishedBooks));
+        localStorage.setItem("readingBooks", JSON.stringify(readingBooks));
+        localStorage.setItem("currentPages", JSON.stringify(currentPages));
+        localStorage.setItem("totalPages", JSON.stringify(totalPages));
+
+        updateReading();
+
+        alert("Congratulations! You finished your book!");
     }
 }
 
