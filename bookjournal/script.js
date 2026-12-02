@@ -270,6 +270,7 @@ function finishBook(index)
 
 /* Page 4: Finished Books */
 
+
 function updateFinished()
 {
     const completedBooks = document.getElementById("completed-books");
@@ -287,13 +288,28 @@ function updateFinished()
 
         let htmlToInject =
             "<div class='book-item'>" +
-                "<span>" + currentBook + "</span>" +
+                "<div>" +
+                    "<h3>" + currentBook + "</h3>";
+
+        // Find saved reviews for this book
+        for(let j = 0; j < bookReviews.length; j++)
+        {
+            if(bookReviews[j].title == currentBook)
+            {
+                htmlToInject +=
+                    "<p>Rating: " + bookReviews[j].rating + "/5</p>" +
+                    "<p>Emoji: " + bookReviews[j].emoji + "</p>" +
+                    "<p>Review: " + bookReviews[j].review + "</p>";
+            }
+        }
+
+        htmlToInject +=
+                "</div>" +
             "</div>";
 
         completedBooks.innerHTML += htmlToInject;
     }
 }
-
 
 /* Finished Books: Ratings and Reviews */
 
