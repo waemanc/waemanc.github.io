@@ -11,6 +11,9 @@ let currentPages = JSON.parse(localStorage.getItem("currentPages")) || [];
 let totalPages = JSON.parse(localStorage.getItem("totalPages")) || [];
 let finishedBooks = JSON.parse(localStorage.getItem("finishedBooks")) || [];
 
+let selectedRating = 0;
+let selectedEmoji = "";
+
 // Add a book to Want to Read
 function addBook()
 {
@@ -288,6 +291,39 @@ function updateFinished()
         completedBooks.innerHTML += htmlToInject;
     }
 }
+
+
+/* Finished Books: Ratings and Reviews */
+
+function rateBook(rating)
+{
+    selectedRating = rating;
+
+    document.getElementById("rating-display").innerText = rating;
+
+    // Update the stars to show the selected rating
+    const stars = document.querySelectorAll("#star-rating button");
+
+    for(let i = 0; i < stars.length; i++)
+    {
+        if(i < rating)
+        {
+            stars[i].innerText = "★";
+        }
+        else
+        {
+            stars[i].innerText = "☆";
+        }
+    }
+}
+
+function chooseEmoji(emoji)
+{
+    selectedEmoji = emoji;
+
+    document.getElementById("emoji-display").innerText = emoji;
+}
+
 
 // Display completed books when the page opens
 updateFinished();
