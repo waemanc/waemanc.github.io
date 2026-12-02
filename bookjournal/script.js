@@ -385,11 +385,35 @@ function saveReview()
 }
 
 
+function updateBookOptions()
+{
+    const titleInput = document.getElementById("finished-title");
+
+    if(titleInput == null)
+    {
+        return;
+    }
+
+    titleInput.innerHTML = "<option value=''>Choose a finished book...</option>";
+
+    for(let i = 0; i < finishedBooks.length; i++)
+    {
+        let currentBook = finishedBooks[i];
+
+        titleInput.innerHTML +=
+            "<option value='" + currentBook + "'>" +
+            currentBook +
+            "</option>";
+    }
+}
+
+
 // Display completed books when the page opens
 updateFinished();
-
 
 /* Load books when the website opens */
 
 loadBooks();
 updateReading();
+
+updateBookOptions();
