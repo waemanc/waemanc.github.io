@@ -14,6 +14,8 @@ let finishedBooks = JSON.parse(localStorage.getItem("finishedBooks")) || [];
 let selectedRating = 0;
 let selectedEmoji = "";
 
+let bookReviews = JSON.parse(localStorage.getItem("bookReviews")) || [];
+
 // Add a book to Want to Read
 function addBook()
 {
@@ -322,6 +324,64 @@ function chooseEmoji(emoji)
     selectedEmoji = emoji;
 
     document.getElementById("emoji-display").innerText = emoji;
+}
+
+
+function saveReview()
+{
+    let titleInput = document.getElementById("finished-title");
+    let reviewInput = document.getElementById("book-review");
+
+    let title = titleInput.value;
+    let review = reviewInput.value;
+
+    if(title == "" || selectedRating == 0)
+    {
+        alert("Please enter a book title and select a star rating!");
+        return;
+    }
+
+    // Make sure the title matches a finished book
+    let bookFound = false;
+
+    for(let i = 0; i < finishedBooks.length; i++)
+    {
+        if(finishedBooks[i] == title)
+        {
+            bookFound = true;
+        }
+    }
+
+    if(bookFound == false)
+    {
+        alert("Please enter a book from your Finished Books list!");
+        return;
+    }
+
+    // Save the review
+    let savedReview = {
+        title: title,
+        rating: selectedRating,
+        emoji: selectedEmoji,
+        review: review
+    };
+
+    bookReviews.push(savedReview);
+
+    localStorage.setItem("bookReviews", JSON.stringify(bookReviews));
+
+    alert("Your review has been saved!");
+
+    titleInput.value = "";
+    reviewInput.value = "";
+
+    selectedRating = 0;
+    selectedEmoji = "";
+
+    document.getElementById("rating-display").innerText = "0";
+    document.getElementById("emoji-display").innerText = "None";
+
+    updateFinished();
 }
 
 
