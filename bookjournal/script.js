@@ -424,6 +424,94 @@ function updateBookOptions()
 }
 
 
+/* Page 3: Reading Timer */
+
+let timeLeft = 900; // 15 minutes = 900 seconds
+let timerId = null;
+
+// Start the reading timer
+function startTimer()
+{
+    // Prevent starting multiple timers at once
+    if(timerId != null)
+    {
+        return;
+    }
+
+    const startButton = document.getElementById("start-btn");
+    const timerMessage = document.getElementById("timer-message");
+
+    startButton.disabled = true;
+    timerMessage.innerText = "Keep reading! You got this!";
+
+    timerId = setInterval(countdown, 1000);
+}
+
+// Count down every second
+function countdown()
+{
+    timeLeft--;
+
+    updateTimerDisplay();
+
+    if(timeLeft <= 0)
+    {
+        clearInterval(timerId);
+        timerId = null;
+
+        document.getElementById("start-btn").disabled = true;
+
+        document.getElementById("timer-message").innerText =
+            "Great job! You completed your 15-minute reading goal!";
+    }
+}
+
+// Pause the timer
+function pauseTimer()
+{
+    clearInterval(timerId);
+    timerId = null;
+
+    const startButton = document.getElementById("start-btn");
+
+    if(timeLeft > 0)
+    {
+        startButton.disabled = false;
+    }
+}
+
+// Reset the timer
+function resetTimer()
+{
+    clearInterval(timerId);
+    timerId = null;
+
+    timeLeft = 900;
+
+    updateTimerDisplay();
+
+    document.getElementById("start-btn").disabled = false;
+
+    document.getElementById("timer-message").innerText =
+        "You got this! Happy reading!";
+}
+
+// Update the timer display
+function updateTimerDisplay()
+{
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    // Add a zero before single-digit seconds
+    if(seconds < 10)
+    {
+        seconds = "0" + seconds;
+    }
+
+    document.getElementById("time-display").innerText =
+        minutes + ":" + seconds;
+}
+
 // Display completed books when the page opens
 updateFinished();
 
@@ -433,3 +521,4 @@ loadBooks();
 updateReading();
 
 updateBookOptions();
+
